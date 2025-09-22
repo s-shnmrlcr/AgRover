@@ -1,7 +1,7 @@
 
   # AgRover
 
-  This is a code bundle for AgRover. The original project is available at https://www.figma.com/design/5XCGDMbfgFNV3vaiaush2w/AgRover.
+  This is a code bundle for AgRover.
 
   ## Running the code
 
