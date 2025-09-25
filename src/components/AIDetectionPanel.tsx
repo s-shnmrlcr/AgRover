@@ -79,68 +79,83 @@ export function AIDetectionPanel({
   const stats = getRipenessStats();
 
   return (
-    <Card className="h-full">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          Fruit Detection Panel
+    <Card className="card-hover h-full">
+      <CardHeader className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <CardTitle className="text-xl">
+              AI Detection System
+            </CardTitle>
+            <p className="text-muted-foreground text-sm">
+              Real-time fruit ripeness analysis
+            </p>
+          </div>
           {isScanning && (
-            <motion.div
-              className="w-3 h-3 bg-blue-500 rounded-full"
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 0.8, repeat: Infinity }}
-            />
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+              <span className="text-sm text-green-600 font-medium">
+                Processing
+              </span>
+            </div>
           )}
-        </CardTitle>
+        </div>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-6">
         {/* Processing indicator */}
         {isScanning && (
-          <div className="space-y-2">
-            <div className="flex justify-between text-sm">
-              <span>Processing frames...</span>
-              <span>{processingProgress}%</span>
+          <div className="space-y-3 p-4 bg-muted/50 rounded-lg">
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" />
+                AI Processing
+              </span>
+              <span className="text-sm font-mono">
+                {processingProgress}%
+              </span>
             </div>
             <Progress
               value={processingProgress}
-              className="w-full"
+              className="w-full h-2"
             />
           </div>
         )}
 
         {/* Ripeness statistics */}
-        <div className="space-y-2">
-          <h4 className="font-medium">Detection Summary</h4>
-          <div className="grid grid-cols-2 gap-2">
+        <div className="space-y-4">
+          <h3 className="font-semibold">Detection Summary</h3>
+          <div className="grid grid-cols-2 gap-3">
             {Object.entries(stats).map(([ripeness, count]) => (
               <div
                 key={ripeness}
-                className="flex justify-between items-center p-2 bg-gray-50 rounded"
+                className="text-center p-3 bg-muted/50 rounded-lg space-y-1"
               >
-                <span className="text-sm">{ripeness}</span>
-                <Badge variant="secondary">{count}</Badge>
+                <div className="text-2xl font-bold">
+                  {count}
+                </div>
+                <div className="text-xs text-muted-foreground">
+                  {ripeness}
+                </div>
               </div>
             ))}
           </div>
         </div>
 
         {/* Recent detections */}
-        <div className="space-y-2">
-          <h4 className="font-medium">Recent Detections</h4>
-          <div className="space-y-2 max-h-48 overflow-y-auto">
-            {detections.slice(-10).map((detection) => (
-              <motion.div
+        <div className="space-y-4">
+          <h3 className="font-semibold">Recent Detections</h3>
+          <div className="space-y-3 max-h-60 overflow-y-auto">
+            {detections.slice(-8).map((detection) => (
+              <div
                 key={detection.id}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="flex items-center justify-between p-2 bg-white border rounded"
+                className="flex items-center justify-between p-3 bg-background border rounded-lg hover:bg-muted/50 transition-colors"
               >
-                <div>
-                  <div className="text-sm font-medium">
+                <div className="space-y-1">
+                  <div className="font-medium">
                     {detection.type}
                   </div>
-                  <div className="text-xs text-gray-500">
+                  <div className="text-sm text-muted-foreground">
                     Confidence:{" "}
-                    {(detection.confidence * 100).toFixed(1)}%
+                    {(detection.confidence * 100).toFixed(0)}%
                   </div>
                 </div>
                 <Badge
@@ -151,21 +166,55 @@ export function AIDetectionPanel({
                 >
                   {detection.ripeness}
                 </Badge>
-              </motion.div>
+              </div>
             ))}
+            {detections.length === 0 && (
+              <div className="text-center py-8 text-muted-foreground">
+                <p>No detections yet</p>
+                <p className="text-sm">
+                  Start scanning to see AI analysis results
+                </p>
+              </div>
+            )}
           </div>
         </div>
 
         {/* AI Model status */}
-        <div className="p-3 bg-blue-50 rounded">
-          <div className="flex items-center gap-2 text-sm">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="font-medium">
-              TensorFlow Model
-            </span>
+        <div className="p-4 bg-muted/50 rounded-lg space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
+              <span className="font-semibold">
+                AI Model Status
+              </span>
+            </div>
+            <Badge
+              variant="outline"
+              className="bg-green-50 border-green-200 text-green-700"
+            >
+              Active
+            </Badge>
           </div>
-          <div className="text-xs text-gray-600 mt-1">
-            Pawar et al. (2022) ANN - Running on Raspberry Pi 4
+
+          <div className="space-y-2 text-sm text-muted-foreground">
+            <div className="flex justify-between">
+              <span>Framework:</span>
+              <span className="font-medium">
+                TensorFlow Lite
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span>Model:</span>
+              <span className="font-medium">
+                Pawar et al. (2022)
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span>Hardware:</span>
+              <span className="font-medium">
+                Raspberry Pi 4
+              </span>
+            </div>
           </div>
         </div>
       </CardContent>

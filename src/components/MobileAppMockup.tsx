@@ -22,12 +22,18 @@ import {
 interface FarmData {
   totalRows: number;
   scannedRows: number;
-  totalFruits: number;
+  totalGrapeBunches: number;
   ripenessData: {
     ripe: number;
     partiallyRipe: number;
     unripe: number;
+    overripe: number;
     decayed: number;
+  };
+  sectionData: {
+    sectionA: number;
+    sectionB: number;
+    sectionC: number;
   };
 }
 
@@ -115,7 +121,7 @@ export function MobileAppMockup({
               {farmData.scannedRows}/{farmData.totalRows}
             </div>
             <div className="text-xs text-green-600">
-              Rows scanned
+              Sections scanned
             </div>
           </motion.div>
 
@@ -130,10 +136,10 @@ export function MobileAppMockup({
               </span>
             </div>
             <div className="text-xl font-bold text-blue-700">
-              {farmData.totalFruits}
+              {farmData.totalGrapeBunches}
             </div>
             <div className="text-xs text-blue-600">
-              Total fruits
+              Grape clusters
             </div>
           </motion.div>
         </div>
@@ -159,14 +165,15 @@ export function MobileAppMockup({
             {Object.entries(farmData.ripenessData).map(
               ([key, value]) => {
                 const colors = {
-                  ripe: "bg-green-500",
+                  ripe: "bg-purple-500",
                   partiallyRipe: "bg-yellow-500",
-                  unripe: "bg-red-500",
+                  unripe: "bg-green-500",
+                  overripe: "bg-red-500",
                   decayed: "bg-gray-500",
                 };
                 const percentage =
-                  farmData.totalFruits > 0
-                    ? (value / farmData.totalFruits) * 100
+                  farmData.totalGrapeBunches > 0
+                    ? (value / farmData.totalGrapeBunches) * 100
                     : 0;
 
                 return (

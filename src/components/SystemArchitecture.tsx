@@ -22,14 +22,18 @@ export function SystemArchitecture() {
     vision: {
       title: "Computer Vision Layer",
       items: [
-        { name: "HD Camera", icon: Camera, status: "active" },
+        {
+          name: "Camera Module",
+          icon: Camera,
+          status: "active",
+        },
         { name: "Servo Motors", icon: Cog, status: "active" },
         {
           name: "TensorFlow Lite",
           icon: Cpu,
           status: "processing",
         },
-        { name: "Raspberry Pi 4", icon: Cpu, status: "active" },
+        { name: "Jetson Nano", icon: Cpu, status: "active" },
       ],
     },
     robotics: {
@@ -226,7 +230,7 @@ export function SystemArchitecture() {
             <div className="flex items-center gap-2 text-xs text-gray-600">
               <span>Camera</span>
               <ArrowRight className="w-3 h-3" />
-              <span>Raspberry Pi (AI)</span>
+              <span>Jetson Nano (AI)</span>
               <ArrowRight className="w-3 h-3" />
               <span>ESP32 (Control)</span>
               <ArrowRight className="w-3 h-3" />
